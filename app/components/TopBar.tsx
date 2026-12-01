@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { pageTitles, projects, site } from "../site";
-import { CloseIcon, GitHubIcon, MailIcon, MenuIcon } from "./Icons";
+import { CloseIcon, GitHubIcon, LinkedInIcon, MailIcon, MenuIcon } from "./Icons";
 
 // Sticky 56px bar with the menu toggle; on subpages it also shows the
 // "Ethan Roberts / Page" breadcrumb. The menu is a full-screen overlay.
@@ -77,6 +77,16 @@ export default function TopBar() {
                 data-tip="GitHub"
               >
                 <GitHubIcon size={24} />
+              </a>
+              <a
+                className="tip p-2 text-quaternary transition-colors hover:text-primary"
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                data-tip="LinkedIn"
+              >
+                <LinkedInIcon size={24} />
               </a>
               <a
                 className="tip p-2 text-quaternary transition-colors hover:text-primary"

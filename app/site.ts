@@ -6,6 +6,7 @@ export const site = {
   bio: "I do partnerships at CET Sandbox in Tel Aviv and build fitness products on the side.",
   email: "eroberts7799@gmail.com",
   github: "https://github.com/eroberts7799",
+  linkedin: "https://www.linkedin.com/in/ethan-roberts-671452196/",
   resume:
     "https://docs.google.com/document/d/1-icQWbufuI-crBPaI88yzBOv45khEggSWBXQxw7kidg/edit?usp=sharing",
 };

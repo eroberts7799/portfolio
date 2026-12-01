@@ -1,5 +1,5 @@
 import { site } from "../site";
-import { FileIcon, GitHubIcon, MailIcon } from "./Icons";
+import { FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./Icons";
 
 export default function SocialLinks() {
   const linkClass =
@@ -16,6 +16,18 @@ export default function SocialLinks() {
           data-tip="GitHub"
         >
           <GitHubIcon className="select-none" />
+        </a>
+      </li>
+      <li className="flex">
+        <a
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+          aria-label="LinkedIn"
+          data-tip="LinkedIn"
+        >
+          <LinkedInIcon className="select-none" />
         </a>
       </li>
       <li className="flex">
