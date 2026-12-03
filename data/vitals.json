@@ -1,10 +1,10 @@
 {
-  "syncedDate": "2026-12-02",
-  "restingHr": 50,
+  "syncedDate": "2026-12-03",
+  "restingHr": 46,
   "sleep": {
-    "hours": 8.4,
-    "score": 91
+    "hours": 7.0,
+    "score": 90
   },
-  "lastSession": "running 61m",
+  "lastSession": "rest day",
   "briefingAt": "06:05"
 }
