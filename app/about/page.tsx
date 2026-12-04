@@ -29,24 +29,17 @@ export default function About() {
         <h1 className="sr-only">About</h1>
         <Avatar />
         <p className="text-pretty text-2xl font-medium text-secondary">
-          I work with American defense contractors to source battle-tested Israeli
-          defense tech from Israeli startups. I do this at CET Sandbox, where I manage
-          U.S. defense-industrial base partnerships.
+          I’ve launched 20+ API partnerships, owning everything from contract signing to
+          integration to scaling usage. My partnerships made my company $1.5M in 2025.
         </p>
-        <p className="text-2xl font-medium text-secondary">
-          I love building agents and products, for work and for myself.
+        <p className="text-pretty text-2xl font-medium text-secondary">
+          In my free time I build agents and products that save me time or make my
+          friends laugh. My favorite is an AI DJ that runs on my Garmin and switches to a
+          song that pumps me up right when a hard interval starts.
         </p>
-        <p className="text-2xl font-medium text-secondary">
-          Before this I was at Wisetack, a fintech. I launched and scaled 20+
-          embedded-financing partnerships with vertical SaaS platforms through API
-          integrations.
-        </p>
-        <p className="text-2xl font-medium text-secondary">
-          I also write a weekly defense-tech newsletter for 600+ Israeli founders,
-          investors, and ecosystem people.
-        </p>
-        <p className="text-2xl font-medium text-secondary">
-          Outside of work I train a lot and like long, hard days outdoors.
+        <p className="text-pretty text-2xl font-medium text-secondary">
+          I want to run a software company that helps people get fitter, healthier, and
+          connect with others in person.
         </p>
       </div>
 
