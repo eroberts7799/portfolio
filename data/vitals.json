@@ -1,10 +1,10 @@
 {
-  "syncedDate": "2026-12-10",
-  "restingHr": 49,
+  "syncedDate": "2026-12-11",
+  "restingHr": 51,
   "sleep": {
-    "hours": 7.7,
-    "score": 94
+    "hours": 7.3,
+    "score": 90
   },
-  "lastSession": "strength training 53m",
+  "lastSession": "running 53m",
   "briefingAt": "06:05"
 }
