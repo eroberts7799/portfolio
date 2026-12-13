@@ -51,7 +51,7 @@ export const projects: Project[] = [
   {
     slug: "coach",
     title: "Health Coach",
-    description: "Answers my training and food questions from my real watch data",
+    description: "Answers my training and food questions from my watch data",
     demo: "coach",
     body: [
       "My watch tracks my sleep and training in detail, but none of it tells me what to do at 6 a.m. So I built a coach that reads the night, knows my training plan, and tells me what to eat and how to train.",
@@ -82,7 +82,7 @@ export const projects: Project[] = [
   {
     slug: "llm",
     title: "LLM from scratch",
-    description: "A small GPT I built from scratch to learn how they work",
+    description: "A small GPT I built to learn how they work",
     demo: "llm",
     body: [
       "I use language models all day and wanted to understand them well enough to know what they can and can’t do. So I built one from an empty Python file, with no libraries doing the thinking, and wrote down in plain language why each piece exists.",
@@ -118,7 +118,7 @@ export const projects: Project[] = [
   {
     slug: "fundraising-radar",
     title: "Fundraising Radar",
-    description: "Boston startups that just raised",
+    description: "Tells me which Boston startups just raised money",
     demo: "raises",
     body: [
       "Boston is home, and I want to know which new health companies there just raised money. Every night an agent finds Boston area startups, health tech first plus defense and dual-use, that announced a pre-seed through Series B round in the last 90 days. The new ones land in my morning email.",
