@@ -42,7 +42,7 @@ export default async function ProjectPage({ params }: Params) {
           <CoachDemo />
         ) : project.demo === "autosub" ? (
           <AutosubDemo />
-        ) : project.demo === "airadar" || project.demo === "raises" ? (
+        ) : project.demo === "airadar" || project.demo === "raises" || project.demo === "jobhub" ? (
           <RadarDemo variant={project.demo} />
         ) : (
           <LlmDemo />

@@ -15,7 +15,7 @@ export type Project = {
   slug: string;
   title: string;
   description: string;
-  demo: "awdj" | "coach" | "llm" | "autosub" | "airadar" | "raises";
+  demo: "awdj" | "coach" | "llm" | "autosub" | "airadar" | "raises" | "jobhub";
   body: string[];
   stack: string[];
   links: { label: string; href: string }[];
@@ -58,6 +58,28 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "SQLite", "LLM agent", "Telegram", "Garmin + WHOOP v2 API"],
     links: [{ label: "Source", href: "https://github.com/eroberts7799/health-tracker" }],
+  },
+  {
+    slug: "job-hub",
+    title: "Job Search Agents",
+    description: "They find the role and the person. I press send.",
+    demo: "jobhub",
+    body: [
+      "I’m looking for my next job in Boston. I didn’t want to spend the search refreshing careers pages, so I built a system that does the watching and the first drafts and leaves every decision to me.",
+      "Three things run on timers. Every night at 3:30 an agent searches for openings at Boston health companies, and it has to open each posting to confirm it is live before it can list it. Every 30 minutes a plain script with no AI in it reads the public job boards of the companies I track, 58 of them as of December 2026, and flags new roles that fit. Then a scout agent takes the companies I’ve picked, finds the person who most likely runs that team, cites a public page showing they hold the role, and drafts a short note from my own templates.",
+      "Nothing sends on its own. Drafts land in an outbox, on the web and in an iPhone app, and each one waits for my click. Before a draft gets there the server checks it against rules I wrote: under 100 words, no placeholders, nobody who already replied, nobody at a company I haven’t chosen. When I edit a draft before sending, the next run reads the edit and writes that way from the start.",
+      "The scout runs on my Mac when it’s awake and on a small server when it isn’t. Both check in every few minutes, and the app hands each piece of work to one machine only. Replies and bounces are read from my inbox, so someone who answered never gets a follow-up drafted.",
+    ],
+    stack: [
+      "Claude Code (headless)",
+      "Next.js",
+      "Postgres (Neon)",
+      "Swift (iOS app)",
+      "Python",
+      "launchd + cron",
+      "Gmail",
+    ],
+    links: [],
   },
   {
     slug: "llm",
