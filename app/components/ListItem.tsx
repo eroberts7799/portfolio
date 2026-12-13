@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ExternalIcon } from "./Icons";
 
 // One row in a Writing / Projects list: title, optional external arrow, and a
-// muted description that sits inline on desktop and stacks on mobile.
+// muted description on the line below, so a long description never squeezes the title.
 export default function ListItem({
   href,
   title,
@@ -15,7 +15,7 @@ export default function ListItem({
   external?: boolean;
 }) {
   const className = description
-    ? "group/list-item inline-flex flex-1 flex-col items-start gap-0 text-xl sm:flex-row sm:items-center sm:gap-2"
+    ? "group/list-item inline-flex flex-1 flex-col items-start gap-0 text-xl"
     : "group/list-item inline-flex flex-1 items-center gap-2 text-xl";
 
   const cut = title.lastIndexOf(" ") + 1;

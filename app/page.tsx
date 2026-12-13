@@ -44,7 +44,7 @@ export default function Home() {
 
       <div className="flex flex-col gap-4 px-4">
         <h2 className="select-none leading-[1.6] text-quaternary dark:text-tertiary">Projects</h2>
-        <ul className="flex flex-col gap-4 sm:gap-1.5">
+        <ul className="flex flex-col gap-4">
           {projects.map((p) => (
             <ListItem
               key={p.slug}
