@@ -18,6 +18,10 @@ export default function ListItem({
     ? "group/list-item inline-flex flex-1 flex-col items-start gap-0 text-xl sm:flex-row sm:items-center sm:gap-2"
     : "group/list-item inline-flex flex-1 items-center gap-2 text-xl";
 
+  const cut = title.lastIndexOf(" ") + 1;
+  const head = title.slice(0, cut);
+  const tail = title.slice(cut);
+
   const inner = (
     <>
       <div className="flex items-center gap-2">
@@ -26,9 +30,17 @@ export default function ListItem({
             description ? "line-clamp-1" : "line-clamp-none"
           }`}
         >
-          {title}
-          {external && (
-            <ExternalIcon className="ml-1 inline-block -translate-y-px align-middle text-primary" />
+          {external ? (
+            <>
+              {head}
+              {/* The arrow stays on the same line as the last word of the title. */}
+              <span className="whitespace-nowrap">
+                {tail}
+                <ExternalIcon className="ml-1 inline-block -translate-y-px align-middle text-primary" />
+              </span>
+            </>
+          ) : (
+            title
           )}
         </span>
       </div>
