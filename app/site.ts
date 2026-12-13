@@ -17,6 +17,8 @@ export type Project = {
   description: string;
   demo: "awdj" | "coach" | "llm" | "autosub" | "airadar" | "raises" | "jobhub";
   body: string[];
+  // Optional breakdown of a system into its pieces, grouped by who does the work.
+  parts?: { heading: string; note: string; rows: { name: string; when?: string; text: string }[] }[];
   stack: string[];
   links: { label: string; href: string }[];
 };
@@ -61,14 +63,50 @@ export const projects: Project[] = [
   },
   {
     slug: "job-hub",
-    title: "Job Search Agents",
-    description: "They find the role and the person. I press send.",
+    title: "Job Hub",
+    description: "Agents find the company, the person and the first draft. I press send.",
     demo: "jobhub",
     body: [
-      "I’m looking for my next job in Boston. I didn’t want to spend the search refreshing careers pages, so I built a system that does the watching and the first drafts and leaves every decision to me.",
-      "Three things run on timers. Every night at 3:30 an agent searches for openings at Boston health companies, and it has to open each posting to confirm it is live before it can list it. Every 30 minutes a plain script with no AI in it reads the public job boards of the companies I track, 58 of them as of December 2026, and flags new roles that fit. Then a scout agent takes the companies I’ve picked, finds the person who most likely runs that team, cites a public page showing they hold the role, and drafts a short note from my own templates.",
-      "Nothing sends on its own. Drafts land in an outbox, on the web and in an iPhone app, and each one waits for my click. Before a draft gets there the server checks it against rules I wrote: under 100 words, no placeholders, nobody who already replied, nobody at a company I haven’t chosen. When I edit a draft before sending, the next run reads the edit and writes that way from the start.",
-      "The scout runs on my Mac when it’s awake and on a small server when it isn’t. Both check in every few minutes, and the app hands each piece of work to one machine only. Replies and bounces are read from my inbox, so someone who answered never gets a follow-up drafted.",
+      "I’m looking for my next job in Boston. A cold application mostly goes nowhere. What gets a conversation is a short note to a real person, sent the day their company raises money or posts a role. The bet is speed: be one of the first people they hear from.",
+      "Doing that by hand means reading funding news and dozens of careers pages every day, working out who runs the team, finding an address and writing the note. Job Hub does all of that up to the last step. It watches, researches and drafts. I read every draft and decide what goes out.",
+      "It is a web app and an iPhone app on one database, fed by agents and scripts that run on my Mac and on a small server. Here is every piece, sorted by who does the work.",
+    ],
+    parts: [
+      {
+        heading: "Runs on agents",
+        note: "Claude Code running headless, each with a written brief and a short list of tools it is allowed to use.",
+        rows: [
+          { name: "Discovery", when: "nightly, 3:30 a.m.", text: "Searches for openings and funding rounds at Boston companies. It has to open each posting or announcement and confirm it before it can list it." },
+          { name: "Hot lists", when: "Mondays", text: "Ranks the 25 startups in Boston with the most momentum, and separately the 25 hottest AI startups, with a source and a reason for each." },
+          { name: "Scout", when: "nightly, and whenever a company is queued", text: "Sizes up the company, decides who to write to, finds a public page showing they hold the role, works out an email address, and writes the first note or the next follow-up from my templates." },
+          { name: "Rewrite", when: "on request", text: "When I tell a draft what to change, a one-shot agent with no tools rewrites it. The scout reads those notes on later runs and writes that way from the start." },
+          { name: "Chat", when: "on request", text: "Answers questions about the search with read-only SQL and updates statuses and notes through a fixed set of tools. It cannot delete companies, postings or people." },
+        ],
+      },
+      {
+        heading: "Plain code, no AI",
+        note: "Anything that has to be right every time is a script or a database rule, and the agents’ output goes through it.",
+        rows: [
+          { name: "Board watcher", when: "every 30 minutes", text: "Reads the public job feeds of 58 companies (as of December 2026) on Greenhouse, Ashby and Lever, and flags new Boston roles that fit." },
+          { name: "Location check", when: "after each discovery run", text: "Re-checks what the agent found and drops anything without a Boston-area location or office." },
+          { name: "Targeting", when: "on each run", text: "A raise in the last two weeks or a fitting role in the last two days puts the company at the front of the scout’s queue." },
+          { name: "Draft check", when: "on every draft", text: "The server rejects drafts that break my rules: 100 words or more, a placeholder left in, a phrase I never use, someone who already replied." },
+          { name: "Reply sync", when: "before each run", text: "Reads my inbox. A reply cancels that person’s waiting drafts. A bounce clears the address." },
+          { name: "Follow-up clock", when: "after each send", text: "Sets when the next follow-up is due and stops after a set number of touches. Follow-ups go out as replies on the same thread." },
+          { name: "Hand-off", when: "every few minutes", text: "My Mac and the server both ask for work, and the app gives each job to one of them. The scout runs whether my laptop is open or not." },
+          { name: "Status line", when: "always", text: "The top of the outbox says whether the server, the Mac, the board watcher and the nightly run are alive." },
+        ],
+      },
+      {
+        heading: "Me",
+        note: "The parts I kept on purpose.",
+        rows: [
+          { name: "Send", text: "Every email goes out on my click. I can edit it first, skip it, mark the wrong person or drop the company." },
+          { name: "LinkedIn", text: "Nothing on LinkedIn is automated. The app copies the note and opens the profile, and I send it myself." },
+          { name: "Targets", text: "One button queues the scout on any company I like, and I can pass on any it picked up by itself." },
+          { name: "Direction", text: "I wrote the playbook, the templates and the voice guide the agents work from, and I change them when the drafts are off." },
+        ],
+      },
     ],
     stack: [
       "Claude Code (headless)",

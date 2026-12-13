@@ -4,6 +4,7 @@ import AutosubDemo from "../components/AutosubDemo";
 import AwdjDemo from "../components/AwdjDemo";
 import CoachDemo from "../components/CoachDemo";
 import { ExternalIcon } from "../components/Icons";
+import JobHubDemo from "../components/JobHubDemo";
 import LlmDemo from "../components/LlmDemo";
 import RadarDemo from "../components/RadarDemo";
 import { projects } from "../site";
@@ -42,7 +43,9 @@ export default async function ProjectPage({ params }: Params) {
           <CoachDemo />
         ) : project.demo === "autosub" ? (
           <AutosubDemo />
-        ) : project.demo === "airadar" || project.demo === "raises" || project.demo === "jobhub" ? (
+        ) : project.demo === "jobhub" ? (
+          <JobHubDemo />
+        ) : project.demo === "airadar" || project.demo === "raises" ? (
           <RadarDemo variant={project.demo} />
         ) : (
           <LlmDemo />
@@ -56,6 +59,26 @@ export default async function ProjectPage({ params }: Params) {
           </p>
         ))}
       </div>
+
+      {project.parts?.map((part) => (
+        <div key={part.heading} className="flex flex-col gap-4 px-4">
+          <div className="flex flex-col gap-1 border-t border-rule pt-6">
+            <h2 className="text-xl font-semibold leading-[1.6] text-primary">{part.heading}</h2>
+            <p className="text-lg text-tertiary">{part.note}</p>
+          </div>
+          <ul className="flex flex-col gap-5">
+            {part.rows.map((row) => (
+              <li key={row.name} className="flex flex-col gap-1">
+                <p className="flex flex-wrap items-baseline gap-x-3 text-xl leading-[1.6]">
+                  <span className="font-medium text-primary">{row.name}</span>
+                  {row.when && <span className="text-base text-quaternary dark:text-tertiary">{row.when}</span>}
+                </p>
+                <p className="text-lg text-secondary">{row.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
 
       <div className="flex flex-col gap-4 px-4">
         <h2 className="select-none leading-[1.6] text-quaternary dark:text-tertiary">Stack</h2>

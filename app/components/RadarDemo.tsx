@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Replay of one run for the two email radars and the job-search agents. The pipeline steps
+// Replay of one morning's run for the two email radars. The pipeline steps
 // follow the real prompts and scripts; the companies, tools and counts in the
 // replay are invented.
 
@@ -20,7 +20,7 @@ type Variant = {
   items: Item[];
 };
 
-type VariantKey = "airadar" | "raises" | "jobhub";
+type VariantKey = "airadar" | "raises";
 
 const VARIANTS: Record<VariantKey, Variant> = {
   airadar: {
@@ -69,34 +69,6 @@ const VARIANTS: Record<VariantKey, Variant> = {
         lines: [
           { text: "Sleep coaching that reads your wearable data and adjusts the plan each week." },
           { label: "Fresh:", text: "announced 6 days ago." },
-        ],
-      },
-    ],
-  },
-  jobhub: {
-    label: "one day's replay · invented example",
-    clock: "03:30",
-    idle: "Press play to replay one day's run.",
-    done: "The draft waits in the outbox. Nothing sends until I click.",
-    button: "replay a day",
-    steps: [
-      { time: "03:30", who: "discover", text: "41 postings opened, 2 new", caption: "At 3:30 a.m. an agent on my Mac searches for openings in Boston. It has to open each posting and confirm it is live before it can list it." },
-      { time: "09:30", who: "watch", text: "58 job boards read, 1 new role fits", caption: "Every 30 minutes a plain script reads the public job board of each company I track. There is no AI in this step." },
-      { time: "09:33", who: "claim", text: "scout run handed to one machine", caption: "My Mac and a small server both check in every few minutes. The app gives each piece of work to one of them." },
-      { time: "09:41", who: "find", text: "1 person, role confirmed on a public page", caption: "The scout agent looks for whoever most likely runs the team behind the role, and has to cite a page showing they work there now." },
-      { time: "09:44", who: "draft", text: "2 notes written from my templates", caption: "It fills in my own templates. The fixed lines stay word for word and it can only state facts from my profile." },
-      { time: "09:44", who: "check", text: "1 kept, 1 rejected: 104 words", caption: "The server checks every draft against rules I wrote. A first note of 100 words or more is thrown out." },
-      { time: "09:44", who: "queue", text: "1 draft in the outbox", caption: "What passes goes to my outbox, on the web and on my phone." },
-    ],
-    panel: "outbox",
-    subject: "1 draft waiting",
-    items: [
-      {
-        title: "Maya Lindqvist · Director of Partnerships · Tidewell Health",
-        lines: [
-          { label: "Why:", text: "Runs the team behind the new Partnerships Manager role. Based in Boston." },
-          { label: "Basis:", text: "The company's team page, read today." },
-          { label: "Status:", text: "Email draft, 82 words. Waiting for my click." },
         ],
       },
     ],
